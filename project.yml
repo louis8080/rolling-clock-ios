@@ -1,14 +1,49 @@
 name: RollingClock
-options: { bundleIdPrefix: com.leon, deploymentTarget: { iOS: "17.0" } }
+options:
+  bundleIdPrefix: com.leon
+  deploymentTarget:
+    iOS: "17.0"
 targets:
   RollingClock:
     type: application
     platform: iOS
     sources: [RollingClock]
-    settings: { base: { INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES, INFOPLIST_KEY_UILaunchStoryboardName: "", TARGETED_DEVICE_FAMILY: "1,2", MARKETING_VERSION: "1.0", CURRENT_PROJECT_VERSION: "1" } }
-    dependencies: [{ target: RollingClockWidget, embed: true }]
+    info:
+      path: RollingClock/Info.plist
+      properties:
+        CFBundleDisplayName: RollingClock
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchStoryboardName: ""
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    dependencies:
+      - target: RollingClockWidget
+        embed: true
   RollingClockWidget:
     type: app-extension
     platform: iOS
     sources: [RollingClockWidget]
-    settings: { base: { INFOPLIST_KEY_NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension } } }
+    info:
+      path: RollingClockWidget/Info.plist
+      properties:
+        CFBundleDisplayName: RollingClockWidget
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
