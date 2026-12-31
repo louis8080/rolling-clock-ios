@@ -16,6 +16,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchStoryboardName: ""
+        NSLocationWhenInUseUsageDescription: 用于一键获取当前位置坐标以查询当地天气
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
     settings:
